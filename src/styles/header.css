@@ -1,0 +1,246 @@
+.header {
+  position: relative;
+  z-index: 30;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #08183f;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 8px 26px rgba(11, 24, 63, 0.14);
+}
+
+.header-left,
+.header-right,
+.header-title {
+  display: flex;
+  align-items: center;
+}
+
+.header-left {
+  gap: 13px;
+}
+
+.workspace-switcher {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 14px;
+  border: 1px solid rgba(179, 193, 239, 0.18);
+  border-radius: 12px;
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.055);
+  color: #f4f6ff;
+  font-size: 11px;
+  font-weight: 700;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.workspace-switcher:hover {
+  border-color: rgba(179, 193, 239, 0.36);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.workspace-icon {
+  color: #bfb2ff;
+  font-size: 14px;
+}
+
+.workspace-switcher small {
+  color: #b4bfdc;
+  font-size: 12px;
+}
+
+.logo-box {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 13px;
+  box-shadow: 0 9px 22px rgba(91, 53, 245, 0.32);
+}
+
+.logo-box img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.header-title {
+  display: block;
+  line-height: 1;
+  width: 218px;
+  min-width: 0;
+}
+
+.header-title h1 {
+  margin: 0;
+  color: #ffffff;
+  font-family: "Manrope", sans-serif;
+  font-size: 20px;
+  letter-spacing: -0.7px;
+}
+
+.header-title h1 .brand-name {
+  color: #a993ff;
+}
+
+.header-title p {
+  margin: 4px 0 0;
+  color: #b7c1dc;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.header-right {
+  gap: 8px;
+}
+
+.header-icon-btn,
+.avatar-btn {
+  border: 0;
+  cursor: pointer;
+}
+
+.header-icon-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(179, 193, 239, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.055);
+  color: #f4f6ff;
+  font-size: 16px;
+  transition: background 0.18s ease;
+}
+
+.header-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.header-icon-btn i {
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  width: 7px;
+  height: 7px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #e79a62;
+}
+
+.avatar-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #714bff, #4a2bd7);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 8px 18px rgba(41, 38, 56, 0.14);
+}
+
+.header-btn {
+  height: 42px;
+  min-width: 118px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  padding: 0 15px;
+  font-size: 12px;
+  font-weight: 800;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.header-btn:hover {
+  transform: translateY(-1px);
+}
+
+.save-btn {
+  border-color: rgba(179, 193, 239, 0.18);
+  background: rgba(255, 255, 255, 0.055);
+  color: #f4f6ff;
+  box-shadow: none;
+}
+
+.download-btn {
+  border: 0;
+  background: linear-gradient(135deg, var(--brand-primary), var(--brand-strong));
+  color: #fff;
+  box-shadow: 0 8px 20px var(--brand-glow);
+}
+
+.download-btn:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 10px 24px var(--brand-glow);
+}
+
+.btn-icon {
+  font-size: 15px;
+}
+
+@media (max-width: 680px) {
+  .header {
+    height: 62px;
+    padding-inline: 10px;
+    gap: 8px;
+  }
+
+  .header-left {
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .logo-box {
+    width: 38px;
+    height: 38px;
+  }
+
+  .header-title {
+    width: 142px;
+  }
+
+  .header-title h1 {
+    font-size: 16px;
+  }
+
+  .header-title p {
+    display: none;
+  }
+
+  .workspace-switcher,
+  .header-icon-btn,
+  .avatar-btn {
+    display: none;
+  }
+
+  .header-btn {
+    min-width: 38px;
+    width: 38px;
+    height: 38px;
+    padding: 0 10px;
+    font-size: 0;
+  }
+
+  .header-btn .btn-icon {
+    font-size: 16px;
+  }
+
+  .header-right {
+    gap: 5px;
+  }
+
+  .avatar-btn {
+    width: 38px;
+    height: 38px;
+  }
+}
