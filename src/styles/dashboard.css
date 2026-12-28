@@ -32,7 +32,7 @@
 
 .dashboard::after {
   right: 12%;
-  bottom: -6%;
+  bottom: 0;
   width: 330px;
   height: 330px;
   background: radial-gradient(circle at 55% 45%, rgba(112, 145, 255, 0.15), transparent 70%);

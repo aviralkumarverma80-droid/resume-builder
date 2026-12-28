@@ -3,7 +3,7 @@
 :root {
   font-family: "DM Sans", system-ui, sans-serif;
   color: #17254b;
-  background: #3de42e;
+  background: var(--surface-base);
   --brand-primary: #f30404;
   --brand-strong: #6fff01;
   --brand-soft: #b0bf2d;
@@ -88,7 +88,7 @@ html {
 
 body {
   min-height: 100vh;
-  background: #1ad5d8;
+  background: var(--surface-base);
 }
 
 .app-shell {
