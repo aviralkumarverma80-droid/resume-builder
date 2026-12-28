@@ -1,7 +1,10 @@
 import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { ResumeContext } from "../context/ResumeContext";
-import { calculateAtsScore } from "../utils/atsScore";
+import { calculateAtsScore, calculateAtsScoreFromText } from "../utils/atsScore";
 import "../styles/ats.css";
+
+const MAX_FILE_SIZE = 10 * 1024 * 1024;
+const MAX_PDF_PAGES = 20;
 
 function getScoreTone(score) {
   if (score >= 80) return "strong";
@@ -9,9 +12,48 @@ function getScoreTone(score) {
   return "early";
 }
 
+async function extractPdfText(file) {
+  const [pdfjs, worker] = await Promise.all([
+    import("pdfjs-dist"),
+    import("pdfjs-dist/build/pdf.worker.min.mjs?url"),
+  ]);
+  pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
+  const loadingTask = pdfjs.getDocument({ data: await file.arrayBuffer() });
+  const pdf = await loadingTask.promise;
+
+  try {
+    if (pdf.numPages > MAX_PDF_PAGES) {
+      throw new Error(`Please choose a PDF with ${MAX_PDF_PAGES} pages or fewer.`);
+    }
+
+    const pageTexts = [];
+    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+      const page = await pdf.getPage(pageNumber);
+      const content = await page.getTextContent();
+      let previousY = null;
+      const text = content.items.reduce((result, item) => {
+        if (!("str" in item) || !item.str.trim()) return result;
+        const y = item.transform?.[5];
+        const separator = previousY === null ? "" : Math.abs(y - previousY) > 2 ? "\n" : " ";
+        previousY = y;
+        return `${result}${separator}${item.str}`;
+      }, "");
+      pageTexts.push(text);
+      page.cleanup();
+    }
+    return pageTexts.join("\n");
+  } finally {
+    await pdf.destroy();
+  }
+}
+
 function ATSChecker() {
   const { resumeData } = useContext(ResumeContext);
   const [isOpen, setIsOpen] = useState(false);
+  const [externalReport, setExternalReport] = useState(null);
+  const [externalFileName, setExternalFileName] = useState("");
+  const [externalError, setExternalError] = useState("");
+  const [isScanning, setIsScanning] = useState(false);
   const rootRef = useRef(null);
   const report = useMemo(() => calculateAtsScore(resumeData), [resumeData]);
   const tone = getScoreTone(report.score);
@@ -30,6 +72,46 @@ function ATSChecker() {
       : report.score >= 60
         ? "Building momentum"
         : "Start with the essentials";
+
+  const handleExternalResume = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+
+    setExternalReport(null);
+    setExternalFileName("");
+    setExternalError("");
+
+    if (file.size > MAX_FILE_SIZE) {
+      setExternalError("Choose a file smaller than 10 MB.");
+      return;
+    }
+
+    const extension = file.name.split(".").pop().toLowerCase();
+    if (extension !== "pdf" && extension !== "txt") {
+      setExternalError("Choose a PDF or plain-text (.txt) resume.");
+      return;
+    }
+
+    setIsScanning(true);
+    try {
+      const extractedText = extension === "pdf" ? await extractPdfText(file) : await file.text();
+      if (!extractedText.trim()) {
+        throw new Error("No readable text found. Scanned image PDFs are not supported.");
+      }
+
+      setExternalReport(calculateAtsScoreFromText(extractedText));
+      setExternalFileName(file.name);
+    } catch (error) {
+      setExternalError(
+        error instanceof Error
+          ? error.message
+          : "The resume could not be read. Try a text-based PDF or plain-text file."
+      );
+    } finally {
+      setIsScanning(false);
+    }
+  };
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -141,6 +223,66 @@ function ATSChecker() {
               <span className="ats-info-icon" aria-hidden="true">i</span>
               <span><strong>Private & on-device.</strong> This checklist is not a job-specific ATS match; photos and visual design are not scored.</span>
             </p>
+
+            <section className="external-resume-scan" aria-labelledby="external-scan-title">
+              <div className="external-scan-heading">
+                <span className="ats-eyebrow">ALREADY HAVE A RESUME?</span>
+                <h3 id="external-scan-title">Scan an existing resume</h3>
+                <p>Check a text-based PDF or TXT file privately on this device.</p>
+              </div>
+              <label className={`external-upload-button${isScanning ? " is-loading" : ""}`}>
+                <input
+                  type="file"
+                  accept=".pdf,.txt,text/plain,application/pdf"
+                  onChange={handleExternalResume}
+                  disabled={isScanning}
+                  aria-label="Choose an existing resume PDF or text file"
+                />
+                <span aria-hidden="true">{isScanning ? "◌" : "↑"}</span>
+                {isScanning ? "Scanning resume..." : "Choose resume"}
+              </label>
+              <p className="external-scan-privacy">
+                Files stay on your device. Scanned image PDFs and password-protected PDFs can't be read.
+              </p>
+
+              {externalError && <p className="external-scan-error" role="alert">{externalError}</p>}
+
+              {externalReport && (
+                <div className="external-scan-result" aria-live="polite">
+                  <div className="external-result-summary">
+                    <div className={`external-result-score ats-${getScoreTone(externalReport.score)}`}>
+                      <strong>{externalReport.score}</strong><span>/100</span>
+                    </div>
+                    <div>
+                      <strong>External resume score</strong>
+                      <span title={externalFileName}>{externalFileName}</span>
+                    </div>
+                  </div>
+                  <div
+                    className="external-result-track"
+                    role="progressbar"
+                    aria-label="External resume ATS readiness"
+                    aria-valuenow={externalReport.score}
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                  >
+                    <span style={{ width: `${externalReport.score}%` }} />
+                  </div>
+                  <ul className="external-result-checks">
+                    {externalReport.checks.map((check) => (
+                      <li className={check.complete ? "is-complete" : ""} key={check.id}>
+                        <span aria-hidden="true">{check.complete ? "✓" : "↗"}</span>
+                        <div>
+                          <strong>{check.title}</strong>
+                          {!check.complete && <p>{check.tip}</p>}
+                        </div>
+                        <b>{check.earned}<i>/{check.points}</i></b>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </section>
 
             {nextStep && (
               <div className="ats-next-step">

@@ -8,7 +8,7 @@ function Header() {
     <header className="header">
       <div className="header-left">
         <div className="logo-box">
-          <img src="/favicon.png" alt="" />
+          <img src={`${import.meta.env.BASE_URL}favicon.png`} alt="" />
         </div>
         <div className="header-title">
           <h1>

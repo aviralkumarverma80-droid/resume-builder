@@ -1,16 +1,22 @@
-# React + Vite
+# ResumeStudio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+ResumeStudio is a browser-based resume builder with a live A4 preview, profile photo support, and a private, local ATS-readiness checklist.
 
-Currently, two official plugins are available:
+The ATS checker can also scan an existing text-based PDF or TXT resume in your browser. Scanned-image and password-protected PDFs are not supported; the score is a general readiness guide, not a job-specific ATS match.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Live site
 
-## React Compiler
+https://aviralkumarverma80-droid.github.io/resume-builder/
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Local development
 
-## Expanding the Oxlint configuration
+```sh
+npm ci
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Create a production build with `npm run build`.
+
+## Deployment
+
+Every push to `main` builds the app and deploys it to GitHub Pages using the workflow in `.github/workflows/deploy.yml`.

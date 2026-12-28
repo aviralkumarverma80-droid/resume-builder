@@ -131,3 +131,140 @@ export function calculateAtsScore(resumeData = {}) {
     })),
   };
 }
+
+const resumeSections = {
+  summary: ["summary", "professional summary", "profile", "objective"],
+  skills: ["skills", "technical skills", "core skills", "core competencies", "competencies"],
+  experience: ["experience", "work experience", "professional experience", "employment history"],
+  education: ["education", "academic background"],
+  projects: ["projects", "personal projects", "selected projects"],
+  achievements: ["achievements", "accomplishments", "awards"],
+};
+
+function getResumeSections(lines) {
+  const headingToSection = new Map(
+    Object.entries(resumeSections).flatMap(([section, headings]) =>
+      headings.map((heading) => [heading, section])
+    )
+  );
+  const sections = Object.fromEntries(
+    Object.keys(resumeSections).map((section) => [section, []])
+  );
+  let currentSection = null;
+
+  lines.forEach((line) => {
+    const heading = line.toLowerCase().replace(/[:\s]+$/, "").trim();
+    const section = headingToSection.get(heading);
+    if (section) {
+      currentSection = section;
+    } else if (currentSection) {
+      sections[currentSection].push(line);
+    }
+  });
+
+  return Object.fromEntries(
+    Object.entries(sections).map(([section, content]) => [section, content.join(" ").trim()])
+  );
+}
+
+export function calculateAtsScoreFromText(resumeText) {
+  const lines = resumeText
+    .replace(/\r/g, "\n")
+    .split("\n")
+    .map((line) => line.replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+  const text = lines.join(" ");
+  const sections = getResumeSections(lines);
+  const firstSectionIndex = lines.findIndex((line) =>
+    Object.values(resumeSections).flat().includes(line.toLowerCase().replace(/[:\s]+$/, "").trim())
+  );
+  const header = lines.slice(0, firstSectionIndex < 0 ? lines.length : firstSectionIndex);
+  const skills = sections.skills
+    .split(/[,;|•·]/)
+    .map((skill) => skill.trim())
+    .filter((skill) => skill.length > 1);
+  const experienceContent = sections.experience;
+  const projectContent = sections.projects;
+  const measurableText = [experienceContent, projectContent, sections.achievements].join(" ");
+  const hasMetrics = /\b\d+(?:[.,]\d+)?\s*(?:%|x|\+|k\b|m\b)?/i.test(measurableText);
+  const checks = [
+    {
+      id: "name",
+      title: "Professional name",
+      points: 8,
+      earned: lines[0] && !/@|https?:\/\/|www\./i.test(lines[0]) && lines[0].split(/\s+/).length >= 2 ? 8 : 0,
+      tip: "Place your professional name near the top of the resume.",
+    },
+    {
+      id: "email",
+      title: "Email address",
+      points: 8,
+      earned: /[^\s@]+@[^\s@]+\.[^\s@]+/.test(text) ? 8 : 0,
+      tip: "Add a valid email address, such as name@example.com.",
+    },
+    {
+      id: "phone",
+      title: "Phone number",
+      points: 6,
+      earned: /(?:\+?\d[\d\s().-]{5,}\d)/.test(text) ? 6 : 0,
+      tip: "Add a phone number with a country code if you are applying internationally.",
+    },
+    {
+      id: "location",
+      title: "Location",
+      points: 3,
+      earned: header.some((line) => /\b(remote|hybrid|on-site)\b|,\s*[A-Z]{2}\b/i.test(line)) ? 3 : 0,
+      tip: "Add your city and region for location-based roles.",
+    },
+    {
+      id: "summary",
+      title: "Professional summary",
+      points: 10,
+      earned: sections.summary.length >= 60 ? 10 : sections.summary.length >= 25 ? 6 : sections.summary ? 2 : 0,
+      tip: "Include a concise, role-focused professional summary.",
+    },
+    {
+      id: "skills",
+      title: "Relevant skills",
+      points: 15,
+      earned: skills.length >= 5 ? 15 : skills.length >= 3 ? 10 : skills.length ? 5 : 0,
+      tip: "List at least five specific skills in a clearly labeled section.",
+    },
+    {
+      id: "experience",
+      title: "Work experience",
+      points: 20,
+      earned: experienceContent.length >= 100 ? 20 : experienceContent.length >= 40 ? 14 : experienceContent ? 10 : 0,
+      tip: "Add a work experience section with role details and accomplishments.",
+    },
+    {
+      id: "education",
+      title: "Education",
+      points: 10,
+      earned: sections.education.length >= 20 ? 10 : sections.education ? 6 : 0,
+      tip: "Include your school or institution and degree in an education section.",
+    },
+    {
+      id: "projects",
+      title: "Projects",
+      points: 10,
+      earned: projectContent.length >= 30 ? 10 : projectContent ? 7 : 0,
+      tip: "Add a named project with its technologies or a concise description.",
+    },
+    {
+      id: "metrics",
+      title: "Measurable impact",
+      points: 10,
+      earned: hasMetrics ? 10 : 0,
+      tip: "Quantify a result with numbers, such as time saved, users reached, or percentage gains.",
+    },
+  ];
+
+  return {
+    score: checks.reduce((total, check) => total + check.earned, 0),
+    checks: checks.map((check) => ({
+      ...check,
+      complete: check.earned === check.points,
+    })),
+  };
+}
