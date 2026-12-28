@@ -262,6 +262,10 @@
   box-shadow: 0 11px 26px rgba(29, 30, 73, 0.3);
 }
 
+.app-shell:has(.ats-popover) .back-to-top {
+  display: none;
+}
+
 @media (max-width: 1180px) {
   .dashboard {
     grid-template-columns: minmax(360px, 44%) minmax(0, 1fr);
@@ -293,6 +297,10 @@
 }
 
 @media (max-width: 680px) {
+  .preview-toolbar {
+    backdrop-filter: none;
+  }
+
   .preview-section {
     animation-name: previewFadeIn;
   }
