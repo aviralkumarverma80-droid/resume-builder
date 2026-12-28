@@ -792,11 +792,13 @@
   }
 
   .ats-popover {
-    top: calc(100% + 7px);
+    position: fixed;
+    top: 12px;
     right: 12px;
     left: 12px;
     width: auto;
-    max-height: min(620px, calc(100vh - 100px));
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
   }
 }
 

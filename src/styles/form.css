@@ -1,9 +1,9 @@
 .form-panel {
-  height: 100%;
+  height: auto;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow: visible;
   border: 1px solid #e1e6f5;
   border-radius: 20px;
   background: #ffffff;
@@ -79,6 +79,9 @@
 }
 
 .editor-section-nav {
+  position: sticky;
+  top: 62px;
+  z-index: 5;
   min-height: 56px;
   flex: 0 0 56px;
   display: flex;
@@ -143,12 +146,12 @@
 }
 
 .form-content {
-  min-height: 0;
-  flex: 1;
+  min-height: auto;
+  flex: 0 0 auto;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  overflow-y: auto;
+  overflow: visible;
   padding: 12px;
   scrollbar-width: thin;
   scrollbar-color: #cbc5ba transparent;
@@ -164,6 +167,7 @@
 }
 
 .form-section {
+  scroll-margin-top: 130px;
   padding: 16px;
   border: 1px solid #e8ebf7;
   border-radius: 15px;

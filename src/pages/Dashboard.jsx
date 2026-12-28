@@ -9,6 +9,7 @@ import "../styles/dashboard.css";
 
 function Dashboard() {
   const [zoom, setZoom] = useState(82);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const previewStageRef = useRef(null);
   const userAdjustedZoom = useRef(false);
 
@@ -32,6 +33,13 @@ function Dashboard() {
     const observer = new ResizeObserver(fitZoomToStage);
     observer.observe(stage);
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const updateBackToTop = () => setShowBackToTop(window.scrollY > 400);
+    updateBackToTop();
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    return () => window.removeEventListener("scroll", updateBackToTop);
   }, []);
 
   const adjustZoom = (amount) => {
@@ -92,6 +100,22 @@ function Dashboard() {
           </div>
         </section>
       </main>
+
+      <footer className="creator-footer">
+        <span className="creator-logo" aria-hidden="true">AK</span>
+        <p>Created by <strong>Aviral Kumar Verma</strong></p>
+      </footer>
+
+      {showBackToTop && (
+        <button
+          className="back-to-top"
+          type="button"
+          aria-label="Back to top"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        >
+          ↑
+        </button>
+      )}
     </div>
   );
 }

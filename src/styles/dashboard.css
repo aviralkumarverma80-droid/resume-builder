@@ -3,10 +3,11 @@
   isolation: isolate;
   display: grid;
   grid-template-columns: minmax(400px, 500px) minmax(0, 1fr);
-  height: calc(100vh - 62px);
+  align-items: start;
+  min-height: calc(100vh - 62px);
   gap: 12px;
   padding: 20px 10px 14px;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .dashboard::before,
@@ -55,9 +56,11 @@
 
 .preview-section {
   position: relative;
+  position: sticky;
+  top: 72px;
   isolation: isolate;
   min-width: 0;
-  height: 100%;
+  height: min(760px, calc(100vh - 82px));
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -197,6 +200,68 @@
   border-radius: 99px;
 }
 
+.creator-footer {
+  position: relative;
+  z-index: 1;
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  border-top: 1px solid rgba(226, 231, 251, 0.7);
+  padding: 14px 20px;
+  background: rgba(8, 24, 63, 0.96);
+  color: #c3cbe2;
+  font-size: 12px;
+}
+
+.creator-logo {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(196, 176, 255, 0.32);
+  border-radius: 11px;
+  background: linear-gradient(145deg, #714bff, #4a2bd7);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  box-shadow: 0 6px 16px rgba(91, 53, 245, 0.3);
+}
+
+.creator-footer p {
+  margin: 0;
+}
+
+.creator-footer strong {
+  color: #ffffff;
+}
+
+.back-to-top {
+  position: fixed;
+  z-index: 40;
+  right: 20px;
+  bottom: 20px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #714bff, #4a2bd7);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+  box-shadow: 0 8px 22px rgba(29, 30, 73, 0.25);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.back-to-top:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 11px 26px rgba(29, 30, 73, 0.3);
+}
+
 @media (max-width: 1180px) {
   .dashboard {
     grid-template-columns: minmax(360px, 44%) minmax(0, 1fr);
@@ -204,11 +269,6 @@
 }
 
 @media (max-width: 900px) {
-  body {
-    overflow: auto;
-    overflow-x: hidden;
-  }
-
   .dashboard {
     height: auto;
     grid-template-columns: 1fr;
@@ -217,10 +277,12 @@
   }
 
   .form-panel {
-    height: min(720px, calc(100vh - 94px));
+    height: auto;
   }
 
   .preview-section {
+    position: relative;
+    top: auto;
     grid-column: auto;
     height: 760px;
   }
@@ -231,16 +293,34 @@
 }
 
 @media (max-width: 680px) {
+  .preview-section {
+    animation-name: previewFadeIn;
+  }
+
   .dashboard {
     grid-template-columns: 1fr;
     padding: 10px;
   }
 
   .form-panel {
-    height: 680px;
+    height: auto;
   }
 
   .preview-section {
     grid-column: auto;
+  }
+
+  .back-to-top {
+    right: 14px;
+    bottom: 14px;
+  }
+}
+
+@keyframes previewFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }

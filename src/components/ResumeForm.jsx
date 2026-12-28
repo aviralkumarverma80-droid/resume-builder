@@ -9,7 +9,7 @@ import Experience from "./Experience";
 import Certificates from "./Certificates";
 import Achievements from "./Achievements";
 import Languages from "./Languages";
-import { useContext, useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { ResumeContext } from "../context/ResumeContext";
 
 import "../styles/form.css";
@@ -29,7 +29,6 @@ const sectionIds = [
 
 function ResumeForm() {
   const { resumeData } = useContext(ResumeContext);
-  const formContentRef = useRef(null);
   const [activeSection, setActiveSection] = useState("profile-photo");
   const editorSections = [
     { id: "personal-info", label: "Basics", complete: Boolean(resumeData.fullName || resumeData.email) },
@@ -54,8 +53,7 @@ function ResumeForm() {
   const completion = Math.round((completed / 6) * 100);
 
   useEffect(() => {
-    const root = formContentRef.current;
-    if (!root || typeof IntersectionObserver === "undefined") return undefined;
+    if (typeof IntersectionObserver === "undefined") return undefined;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -65,7 +63,7 @@ function ResumeForm() {
 
         if (visibleSection) setActiveSection(visibleSection.target.id);
       },
-      { root, rootMargin: "-45% 0px -45% 0px", threshold: 0 }
+      { root: null, rootMargin: "-128px 0px -45% 0px", threshold: 0 }
     );
 
     sectionIds.forEach((id) => {
@@ -77,12 +75,9 @@ function ResumeForm() {
   }, []);
 
   const jumpToSection = (sectionId) => {
-    const root = formContentRef.current;
     const target = document.getElementById(sectionId);
-    if (!root || !target) return;
-
-    const top = target.getBoundingClientRect().top - root.getBoundingClientRect().top + root.scrollTop;
-    root.scrollTo({ top, behavior: "smooth" });
+    if (!target) return;
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
     setActiveSection(sectionId);
   };
 
@@ -118,7 +113,7 @@ function ResumeForm() {
         ))}
       </nav>
 
-      <div className="form-content" ref={formContentRef}>
+      <div className="form-content">
         <ProfilePhoto />
         <PersonalInfo />
         <ProfessionalSummary />
