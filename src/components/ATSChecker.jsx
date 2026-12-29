@@ -55,7 +55,8 @@ function ATSChecker({ variant = "popover", onOpen, onClose }) {
   const [externalError, setExternalError] = useState("");
   const [isScanning, setIsScanning] = useState(false);
   const rootRef = useRef(null);
-  const report = useMemo(() => calculateAtsScore(resumeData), [resumeData]);
+  const profileReport = useMemo(() => calculateAtsScore(resumeData), [resumeData]);
+  const report = externalReport || profileReport;
   const tone = getScoreTone(report.score);
   const improvements = report.checks.filter((check) => !check.complete).length;
   const completedCount = report.checks.length - improvements;
@@ -266,7 +267,7 @@ function ATSChecker({ variant = "popover", onOpen, onClose }) {
                       <strong>{externalReport.score}</strong><span>/100</span>
                     </div>
                     <div>
-                      <strong>External resume score</strong>
+                      <strong>YOUR READINESS SCORE</strong>
                       <span title={externalFileName}>{externalFileName}</span>
                     </div>
                   </div>

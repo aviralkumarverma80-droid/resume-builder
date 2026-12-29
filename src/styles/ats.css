@@ -580,6 +580,10 @@
   opacity: 0.72;
 }
 
+.external-upload-button.is-loading > span {
+  animation: atsSpinner 0.8s linear infinite;
+}
+
 .external-scan-privacy {
   margin: 6px 0 0;
 }
@@ -885,6 +889,12 @@
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes atsSpinner {
+  to {
+    transform: rotate(360deg);
   }
 }
 
