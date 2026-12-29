@@ -109,6 +109,126 @@
   --ats-tone-soft: #fff0f1;
 }
 
+.ats-page-shell {
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f5f6fb;
+}
+
+.ats-checker-page {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.ats-page {
+  width: 100%;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(280px, 38%) 1fr;
+  overflow: hidden;
+  background: #ffffff;
+  animation: atsPanelEnter 0.24s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.ats-page .ats-hero {
+  min-height: 100vh;
+  padding: 28px clamp(24px, 4vw, 64px);
+}
+
+.ats-page .ats-panel-header h2 {
+  font-size: clamp(24px, 3vw, 42px);
+}
+
+.ats-page .ats-eyebrow {
+  font-size: 10px;
+}
+
+.ats-page .ats-score-summary {
+  margin: clamp(48px, 10vh, 120px) 0 28px;
+}
+
+.ats-page .ats-score-ring {
+  width: 132px;
+  height: 132px;
+  flex-basis: 132px;
+}
+
+.ats-page .ats-score-ring::before {
+  width: 110px;
+  height: 110px;
+}
+
+.ats-page .ats-score-ring strong {
+  font-size: 38px;
+}
+
+.ats-page .ats-score-copy > strong {
+  font-size: clamp(18px, 2vw, 26px);
+}
+
+.ats-page .ats-score-copy p,
+.ats-page .ats-progress-meta,
+.ats-page .ats-score-kicker {
+  font-size: 11px;
+}
+
+.ats-page .ats-progress-track {
+  height: 7px;
+}
+
+.ats-page .ats-panel-body {
+  min-height: 100vh;
+  padding: clamp(24px, 4vw, 56px);
+  background: #ffffff;
+}
+
+.ats-page .ats-disclaimer,
+.ats-page .ats-check-list-heading,
+.ats-page .external-scan-heading h3,
+.ats-page .external-scan-heading > p,
+.ats-page .external-scan-privacy,
+.ats-page .ats-next-step p,
+.ats-page .ats-check-copy p,
+.ats-page .external-result-checks li p {
+  font-size: 12px;
+}
+
+.ats-page .external-scan-heading h3,
+.ats-page .ats-check-heading strong,
+.ats-page .ats-next-heading strong {
+  font-size: 16px;
+}
+
+.ats-page .ats-check-heading > span,
+.ats-page .ats-next-heading > span,
+.ats-page .external-upload-button,
+.ats-page .external-result-summary > div:last-child strong,
+.ats-page .external-result-checks li strong,
+.ats-page .external-result-checks li b {
+  font-size: 12px;
+}
+
+.ats-page .external-resume-scan,
+.ats-page .ats-next-step {
+  margin-bottom: 20px;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.ats-page .external-upload-button {
+  padding: 10px 14px;
+}
+
+.ats-page .ats-check-list li {
+  padding: 14px 2px;
+}
+
+.ats-page .ats-check-icon {
+  width: 24px;
+  height: 24px;
+  flex-basis: 24px;
+}
+
 .ats-popover {
   position: absolute;
   z-index: 20;
@@ -778,6 +898,40 @@
 }
 
 @media (max-width: 680px) {
+  .ats-page {
+    grid-template-columns: 1fr;
+    overflow: visible;
+  }
+
+  .ats-page .ats-hero {
+    min-height: auto;
+    padding: 20px;
+  }
+
+  .ats-page .ats-score-summary {
+    margin: 28px 0 20px;
+  }
+
+  .ats-page .ats-score-ring {
+    width: 96px;
+    height: 96px;
+    flex-basis: 96px;
+  }
+
+  .ats-page .ats-score-ring::before {
+    width: 78px;
+    height: 78px;
+  }
+
+  .ats-page .ats-score-ring strong {
+    font-size: 28px;
+  }
+
+  .ats-page .ats-panel-body {
+    min-height: auto;
+    padding: 20px;
+  }
+
   .preview-actions {
     gap: 5px;
   }

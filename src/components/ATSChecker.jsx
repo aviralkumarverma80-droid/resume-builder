@@ -47,9 +47,9 @@ async function extractPdfText(file) {
   }
 }
 
-function ATSChecker() {
+function ATSChecker({ variant = "popover", onOpen, onClose }) {
   const { resumeData } = useContext(ResumeContext);
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(variant === "page");
   const [externalReport, setExternalReport] = useState(null);
   const [externalFileName, setExternalFileName] = useState("");
   const [externalError, setExternalError] = useState("");
@@ -114,7 +114,7 @@ function ATSChecker() {
   };
 
   useEffect(() => {
-    if (!isOpen) return undefined;
+    if (!isOpen || variant === "page") return undefined;
 
     const handlePointerDown = (event) => {
       if (!rootRef.current?.contains(event.target)) setIsOpen(false);
@@ -129,17 +129,23 @@ function ATSChecker() {
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen]);
+  }, [isOpen, variant]);
 
   return (
-    <div className="ats-checker" ref={rootRef}>
-      <button
+    <div className={`ats-checker${variant === "page" ? " ats-checker-page" : ""}`} ref={rootRef}>
+      {variant !== "page" && <button
         className={`ats-trigger ats-${tone}`}
         type="button"
         aria-expanded={isOpen}
         aria-controls="ats-check-panel"
         aria-label={`ATS readiness score ${report.score} out of 100. ${completedCount} of ${report.checks.length} checks complete.`}
-        onClick={() => setIsOpen((open) => !open)}
+        onClick={() => {
+          if (onOpen) {
+            onOpen();
+            return;
+          }
+          setIsOpen((open) => !open);
+        }}
       >
         <span
           className="ats-trigger-orbit"
@@ -152,11 +158,11 @@ function ATSChecker() {
           <strong>ATS Check</strong>
         </span>
         <span className="ats-trigger-arrow" aria-hidden="true">↗</span>
-      </button>
+      </button>}
 
       {isOpen && (
         <section
-          className="ats-popover"
+          className={variant === "page" ? "ats-page" : "ats-popover"}
           id="ats-check-panel"
           role="dialog"
           aria-modal="false"
@@ -176,7 +182,13 @@ function ATSChecker() {
                 className="ats-close"
                 type="button"
                 aria-label="Close ATS check"
-                onClick={() => setIsOpen(false)}
+                onClick={() => {
+                  if (onClose) {
+                    onClose();
+                    return;
+                  }
+                  setIsOpen(false);
+                }}
               >
                 ×
               </button>

@@ -4,10 +4,12 @@ import MarqueeText from "../components/MarqueeText";
 import ResumeForm from "../components/ResumeForm";
 import ResumePreview from "../components/ResumePreview";
 import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import "../styles/dashboard.css";
 
 function Dashboard() {
+  const navigate = useNavigate();
   const [zoom, setZoom] = useState(82);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const previewStageRef = useRef(null);
@@ -79,7 +81,7 @@ function Dashboard() {
                   +
                 </button>
               </div>
-              <ATSChecker />
+              <ATSChecker onOpen={() => navigate("/ats")} />
             </div>
           </div>
 
