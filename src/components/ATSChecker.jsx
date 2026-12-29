@@ -19,9 +19,9 @@ async function extractPdfText(file) {
   ]);
   pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
   const loadingTask = pdfjs.getDocument({ data: await file.arrayBuffer() });
-  const pdf = await loadingTask.promise;
 
   try {
+    const pdf = await loadingTask.promise;
     if (pdf.numPages > MAX_PDF_PAGES) {
       throw new Error(`Please choose a PDF with ${MAX_PDF_PAGES} pages or fewer.`);
     }
@@ -43,7 +43,7 @@ async function extractPdfText(file) {
     }
     return pageTexts.join("\n");
   } finally {
-    await pdf.destroy();
+    await loadingTask.destroy();
   }
 }
 
