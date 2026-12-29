@@ -179,6 +179,9 @@ function ResumePreview() {
                     <h3>{experience.role || experience.company}</h3>
                     {experience.company && experience.role && <span>{experience.company}</span>}
                   </div>
+                  {experience.type === "internship" && (
+                    <p className="resume-entry-subtitle">Internship</p>
+                  )}
                   {(experience.startDate || experience.endDate || experience.current) && (
                     <p className="resume-entry-subtitle">
                       {experience.startDate || "—"} – {experience.current ? "Present" : experience.endDate || "—"}

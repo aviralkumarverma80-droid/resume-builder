@@ -27,6 +27,7 @@ const defaultResumeData = {
 
   experience: [
     {
+      type: "job",
       company: "",
       role: "",
       location: "",

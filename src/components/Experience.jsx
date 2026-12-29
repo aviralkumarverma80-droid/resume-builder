@@ -26,6 +26,7 @@ function Experience() {
       experience: [
         ...resumeData.experience,
         {
+          type: "job",
           company: "",
           role: "",
           location: "",
@@ -58,6 +59,19 @@ function Experience() {
         <div className="experience-card" key={index}>
 
           <div className="input-grid">
+
+            <div>
+              <label htmlFor={`experience-type-${index}`}>Entry type</label>
+              <select
+                id={`experience-type-${index}`}
+                name="type"
+                value={exp.type || "job"}
+                onChange={(e) => handleChange(index, e)}
+              >
+                <option value="job">Job</option>
+                <option value="internship">Internship</option>
+              </select>
+            </div>
 
             <input
               type="text"
