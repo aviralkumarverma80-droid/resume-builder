@@ -104,7 +104,7 @@ function Dashboard() {
       </main>
 
       <footer className="creator-footer">
-        <span className="creator-logo" aria-hidden="true">AK</span>
+        <span className="creator-logo" aria-hidden="true">AK™</span>
         <p>Created by <strong>Aviral Kumar Verma</strong></p>
       </footer>
 
